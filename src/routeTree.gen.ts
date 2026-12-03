@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdatvedelemRouteImport } from './routes/adatvedelem'
+import { Route as BoltRouteImport } from './routes/bolt'
+import { Route as FeltetelekRouteImport } from './routes/feltetelek'
+import { Route as KlipekRouteImport } from './routes/klipek'
+import { Route as RanglistaRouteImport } from './routes/ranglista'
+import { Route as TerkepRouteImport } from './routes/terkep'
+import { Route as JatekosNameRouteImport } from './routes/jatekos.$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdatvedelemRoute = AdatvedelemRouteImport.update({
+  id: '/adatvedelem',
+  path: '/adatvedelem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoltRoute = BoltRouteImport.update({
+  id: '/bolt',
+  path: '/bolt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeltetelekRoute = FeltetelekRouteImport.update({
+  id: '/feltetelek',
+  path: '/feltetelek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KlipekRoute = KlipekRouteImport.update({
+  id: '/klipek',
+  path: '/klipek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RanglistaRoute = RanglistaRouteImport.update({
+  id: '/ranglista',
+  path: '/ranglista',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerkepRoute = TerkepRouteImport.update({
+  id: '/terkep',
+  path: '/terkep',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JatekosNameRoute = JatekosNameRouteImport.update({
+  id: '/jatekos/$name',
+  path: '/jatekos/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/adatvedelem': typeof AdatvedelemRoute
+  '/bolt': typeof BoltRoute
+  '/feltetelek': typeof FeltetelekRoute
+  '/klipek': typeof KlipekRoute
+  '/ranglista': typeof RanglistaRoute
+  '/terkep': typeof TerkepRoute
+  '/jatekos/$name': typeof JatekosNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/adatvedelem': typeof AdatvedelemRoute
+  '/bolt': typeof BoltRoute
+  '/feltetelek': typeof FeltetelekRoute
+  '/klipek': typeof KlipekRoute
+  '/ranglista': typeof RanglistaRoute
+  '/terkep': typeof TerkepRoute
+  '/jatekos/$name': typeof JatekosNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/adatvedelem': typeof AdatvedelemRoute
+  '/bolt': typeof BoltRoute
+  '/feltetelek': typeof FeltetelekRoute
+  '/klipek': typeof KlipekRoute
+  '/ranglista': typeof RanglistaRoute
+  '/terkep': typeof TerkepRoute
+  '/jatekos/$name': typeof JatekosNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/adatvedelem'
+    | '/bolt'
+    | '/feltetelek'
+    | '/klipek'
+    | '/ranglista'
+    | '/terkep'
+    | '/jatekos/$name'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/adatvedelem'
+    | '/bolt'
+    | '/feltetelek'
+    | '/klipek'
+    | '/ranglista'
+    | '/terkep'
+    | '/jatekos/$name'
+  id:
+    | '__root__'
+    | '/'
+    | '/adatvedelem'
+    | '/bolt'
+    | '/feltetelek'
+    | '/klipek'
+    | '/ranglista'
+    | '/terkep'
+    | '/jatekos/$name'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdatvedelemRoute: typeof AdatvedelemRoute
+  BoltRoute: typeof BoltRoute
+  FeltetelekRoute: typeof FeltetelekRoute
+  KlipekRoute: typeof KlipekRoute
+  RanglistaRoute: typeof RanglistaRoute
+  TerkepRoute: typeof TerkepRoute
+  JatekosNameRoute: typeof JatekosNameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/adatvedelem': {
+      id: '/adatvedelem'
+      path: '/adatvedelem'
+      fullPath: '/adatvedelem'
+      preLoaderRoute: typeof AdatvedelemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bolt': {
+      id: '/bolt'
+      path: '/bolt'
+      fullPath: '/bolt'
+      preLoaderRoute: typeof BoltRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feltetelek': {
+      id: '/feltetelek'
+      path: '/feltetelek'
+      fullPath: '/feltetelek'
+      preLoaderRoute: typeof FeltetelekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/klipek': {
+      id: '/klipek'
+      path: '/klipek'
+      fullPath: '/klipek'
+      preLoaderRoute: typeof KlipekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ranglista': {
+      id: '/ranglista'
+      path: '/ranglista'
+      fullPath: '/ranglista'
+      preLoaderRoute: typeof RanglistaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terkep': {
+      id: '/terkep'
+      path: '/terkep'
+      fullPath: '/terkep'
+      preLoaderRoute: typeof TerkepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jatekos/$name': {
+      id: '/jatekos/$name'
+      path: '/jatekos/$name'
+      fullPath: '/jatekos/$name'
+      preLoaderRoute: typeof JatekosNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdatvedelemRoute: AdatvedelemRoute,
+  BoltRoute: BoltRoute,
+  FeltetelekRoute: FeltetelekRoute,
+  KlipekRoute: KlipekRoute,
+  RanglistaRoute: RanglistaRoute,
+  TerkepRoute: TerkepRoute,
+  JatekosNameRoute: JatekosNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

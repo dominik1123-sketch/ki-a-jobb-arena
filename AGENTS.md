@@ -1,3 +1,8 @@
+# Project rules
+- Fortnite data comes from fortnite-api.com via server functions in src/lib/fortnite.functions.ts; stats need the FORTNITE_API_KEY secret (shop/map are public). Why: keep the key server-side.
+- UI text lives in src/lib/i18n.tsx (hu/en/de), auto-detected from the browser and switchable. Why: site must be multilingual.
+- Leaderboard players and clip submissions are written only through server functions with the admin client after zod validation. Why: anonymous visitors, no sign-in.
+- Cookie consent uses the skill module src/lib/consent.ts with consentAskEverywhere=true; terms acceptance shares the same dialog. Why: every visitor must accept terms.
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
