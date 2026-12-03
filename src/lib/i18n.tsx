@@ -8,7 +8,7 @@ export const LANGS: { code: Lang; label: string }[] = [
 ];
 
 const hu = {
-  nav: { home: "Kezdőlap", leaderboard: "Ranglista", shop: "Bolt", map: "Térkép", clips: "Klipek", search: "Játékos keresése…", settings: "Beállítások" },
+  nav: { cosmetics: "Kozmetikumok", news: "Hírek", more: "Továbbiak", home: "Kezdőlap", leaderboard: "Ranglista", shop: "Bolt", map: "Térkép", clips: "Klipek", search: "Játékos keresése…", settings: "Beállítások" },
   hero: { badge: "A magyar Fortnite közösség otthona", title: "Ki a jobb?", sub: "Nézd meg a statisztikáidat, mérd össze magad a legjobb magyarokkal, böngészd a boltot és a térképet – mindezt egy helyen.", cta: "Ranglista megnyitása", search: "Írd be az Epic neved" },
   tut: { title: "Így működik", s1t: "Keresd meg magad", s1: "Írd be az Epic Games neved a keresőbe, és máris látod az öléseidet, győzelmeidet és a K/D-det.", s2t: "Csatlakozz a ranglistához", s2: "A Ranglista oldalon a + gombbal felveheted magad a magyar toplistára.", s3t: "Küldj klipet", s3: "Mutasd meg a legjobb pillanataidat: küldd be a videód linkjét, és jóváhagyás után kikerül az oldalra.", s4t: "Barátkozz", s4: "Bármelyik profilon egy gombnyomással megnyithatod az Epic Gamest és bejelölheted a játékost." },
   feat: { stats: "Élő statisztika", statsD: "Ölések, meccsek, győzelmek, K/D módonként.", shop: "Napi bolt", shopD: "A mai Fortnite bolt minden skinje, áron.", map: "Aktuális térkép", mapD: "Minden helyszín a jelenlegi szezonban." },
@@ -20,6 +20,9 @@ const hu = {
   consent: { title: "Üdv a Ki a Jobb oldalon!", body: "Mielőtt továbbmész, fogadd el a Felhasználási feltételeket és az Adatvédelmi tájékoztatót. Megszámoljuk a látogatásokat anélkül, hogy azonosítanánk téged. Ha elfogadod, a kattintásokat is mérjük. Ez segít jobbá tenni az oldalt.", agree: "Elolvastam és elfogadom a", terms: "Felhasználási feltételeket", and: "és az", privacy: "Adatvédelmi tájékoztatót", reject: "Összes elutasítása", accept: "Összes elfogadása", settings: "Süti beállítások", necessary: "Szükséges", necessaryD: "Az oldal működéséhez kell, mindig be van kapcsolva.", analytics: "Statisztika, a Lovable biztosítja", analyticsD: "Megszámoljuk a látogatásokat anélkül, hogy azonosítanánk téged. Bekapcsolva a kattintásokat is mérjük.", save: "Mentés", gpc: "A böngésződ adatvédelmi jelzése érvényben van, ezért a mérés ki van kapcsolva." },
   footer: { tagline: "Rajongói oldal, nem kapcsolódik az Epic Gameshez.", terms: "Felhasználási feltételek", privacy: "Adatvédelem", cookies: "Süti beállítások", lang: "Nyelv" },
   set: { title: "Beállítások", sub: "Szabd testre az oldalt – minden a böngésződben marad.", lang: "Nyelv", langD: "Alapból a géped nyelvét használjuk.", me: "Saját Epic neved", meD: "Mentsd el, és a fejlécben egy gombbal eléred a profilod.", save: "Mentés", clear: "Törlés", saved: "Elmentve!", privacy: "Adatvédelem", privacyD: "Itt bármikor módosíthatod a süti beállításaidat.", epic: "Epic Games bejelentkezés", epicD: "Hamarosan: bejelentkezés Epic fiókkal, így nem kell beírnod a neved." },
+  cos: { title: "Kozmetikumok", sub: "Böngészd a legújabb skineket, hátizsákokat, csákányokat és táncokat.", search: "Keresés név alapján…", all: "Mind", empty: "Nincs találat." },
+  news: { title: "Hírek", sub: "A legfrissebb hivatalos Fortnite hírek.", empty: "Most nincsenek hírek." },
+  set2: { data: "Mentett adatok", dataD: "Törli a nyelvválasztást és a süti döntést erről a gépről.", reset: "Mindent visszaállít", done: "Visszaállítva", soon: "Hamarosan" },
   ck: { kind: "Mit küldesz?", clip: "Klip", montage: "Montázs", tiktok: "TikTok", other: "Egyéb", detected: "Felismerve", preview: "Előnézet" },
   nf: { title: "Ez az oldal nem létezik", home: "Vissza a kezdőlapra" },
 };
@@ -27,7 +30,7 @@ const hu = {
 type Dict = typeof hu;
 
 const en: Dict = {
-  nav: { home: "Home", leaderboard: "Leaderboard", shop: "Shop", map: "Map", clips: "Clips", search: "Search player…", settings: "Settings" },
+  nav: { cosmetics: "Cosmetics", news: "News", more: "More", home: "Home", leaderboard: "Leaderboard", shop: "Shop", map: "Map", clips: "Clips", search: "Search player…", settings: "Settings" },
   hero: { badge: "Home of the Hungarian Fortnite community", title: "Who's better?", sub: "Check your stats, compete with the best Hungarian players, browse the shop and the map – all in one place.", cta: "Open leaderboard", search: "Enter your Epic name" },
   tut: { title: "How it works", s1t: "Find yourself", s1: "Type your Epic Games name into the search and see your kills, wins and K/D instantly.", s2t: "Join the leaderboard", s2: "On the Leaderboard page, use the + button to add yourself to the Hungarian ranking.", s3t: "Send a clip", s3: "Show your best moments: send a link to your video and it goes live after approval.", s4t: "Make friends", s4: "On any profile, open Epic Games with one tap and add the player." },
   feat: { stats: "Live stats", statsD: "Kills, matches, wins and K/D per mode.", shop: "Daily shop", shopD: "Every skin in today's Fortnite shop, with prices.", map: "Current map", mapD: "Every location this season." },
@@ -39,12 +42,15 @@ const en: Dict = {
   consent: { title: "Welcome to Ki a Jobb!", body: "Before you continue, please accept the Terms of Use and the Privacy Policy. We count visits without identifying you. If you accept, we also measure clicks. This helps us improve the site.", agree: "I have read and accept the", terms: "Terms of Use", and: "and the", privacy: "Privacy Policy", reject: "Reject all", accept: "Accept all", settings: "Cookie settings", necessary: "Necessary", necessaryD: "Needed for the site to work, always on.", analytics: "Analytics, provided by Lovable", analyticsD: "We count visits without identifying you. When on, we also measure clicks.", save: "Save", gpc: "Your browser's privacy signal applies, so measuring is off." },
   footer: { tagline: "Fan site, not affiliated with Epic Games.", terms: "Terms of Use", privacy: "Privacy", cookies: "Cookie settings", lang: "Language" },
   set: { title: "Settings", sub: "Customize the site – everything stays in your browser.", lang: "Language", langD: "By default we use your computer's language.", me: "Your Epic name", meD: "Save it to reach your profile from the header in one click.", save: "Save", clear: "Clear", saved: "Saved!", privacy: "Privacy", privacyD: "Change your cookie choices any time here.", epic: "Epic Games sign-in", epicD: "Coming soon: sign in with your Epic account instead of typing your name." },
+  cos: { title: "Cosmetics", sub: "Browse the newest skins, back blings, pickaxes and emotes.", search: "Search by name…", all: "All", empty: "No results." },
+  news: { title: "News", sub: "The latest official Fortnite news.", empty: "No news right now." },
+  set2: { data: "Saved data", dataD: "Clears your language choice and cookie decision on this device.", reset: "Reset everything", done: "Reset done", soon: "Coming soon" },
   ck: { kind: "What are you sending?", clip: "Clip", montage: "Montage", tiktok: "TikTok", other: "Other", detected: "Detected", preview: "Preview" },
   nf: { title: "This page doesn't exist", home: "Back home" },
 };
 
 const de: Dict = {
-  nav: { home: "Start", leaderboard: "Rangliste", shop: "Shop", map: "Karte", clips: "Clips", search: "Spieler suchen…", settings: "Einstellungen" },
+  nav: { cosmetics: "Kosmetik", news: "News", more: "Mehr", home: "Start", leaderboard: "Rangliste", shop: "Shop", map: "Karte", clips: "Clips", search: "Spieler suchen…", settings: "Einstellungen" },
   hero: { badge: "Die Heimat der ungarischen Fortnite-Community", title: "Wer ist besser?", sub: "Sieh dir deine Statistiken an, miss dich mit den besten Ungarn, stöbere im Shop und auf der Karte – alles an einem Ort.", cta: "Rangliste öffnen", search: "Epic-Namen eingeben" },
   tut: { title: "So funktioniert's", s1t: "Finde dich", s1: "Gib deinen Epic-Games-Namen ein und sieh sofort Kills, Siege und K/D.", s2t: "Tritt der Rangliste bei", s2: "Auf der Ranglisten-Seite trägst du dich mit dem +-Knopf ein.", s3t: "Schick einen Clip", s3: "Zeig deine besten Momente: Schick den Link zu deinem Video, nach Prüfung geht er online.", s4t: "Freunde finden", s4: "Öffne auf jedem Profil Epic Games mit einem Klick und füge den Spieler hinzu." },
   feat: { stats: "Live-Statistiken", statsD: "Kills, Matches, Siege und K/D pro Modus.", shop: "Täglicher Shop", shopD: "Jeder Skin im heutigen Shop, mit Preisen.", map: "Aktuelle Karte", mapD: "Alle Orte dieser Saison." },
@@ -56,6 +62,9 @@ const de: Dict = {
   consent: { title: "Willkommen bei Ki a Jobb!", body: "Bitte akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung. Wir zählen Besuche, ohne dich zu identifizieren. Wenn du zustimmst, messen wir auch Klicks. Das hilft uns, die Seite zu verbessern.", agree: "Ich habe gelesen und akzeptiere die", terms: "Nutzungsbedingungen", and: "und die", privacy: "Datenschutzerklärung", reject: "Alle ablehnen", accept: "Alle akzeptieren", settings: "Cookie-Einstellungen", necessary: "Notwendig", necessaryD: "Für den Betrieb nötig, immer an.", analytics: "Statistik, bereitgestellt von Lovable", analyticsD: "Wir zählen Besuche, ohne dich zu identifizieren. Wenn an, messen wir auch Klicks.", save: "Speichern", gpc: "Das Datenschutzsignal deines Browsers gilt, daher ist die Messung aus." },
   footer: { tagline: "Fanseite, nicht mit Epic Games verbunden.", terms: "Nutzungsbedingungen", privacy: "Datenschutz", cookies: "Cookie-Einstellungen", lang: "Sprache" },
   set: { title: "Einstellungen", sub: "Pass die Seite an – alles bleibt in deinem Browser.", lang: "Sprache", langD: "Standardmäßig nutzen wir die Sprache deines Computers.", me: "Dein Epic-Name", meD: "Speichere ihn, um dein Profil mit einem Klick zu öffnen.", save: "Speichern", clear: "Löschen", saved: "Gespeichert!", privacy: "Datenschutz", privacyD: "Hier kannst du deine Cookie-Auswahl jederzeit ändern.", epic: "Epic-Games-Anmeldung", epicD: "Bald: Anmeldung mit deinem Epic-Konto statt Namen eintippen." },
+  cos: { title: "Kosmetik", sub: "Stöbere in den neuesten Skins, Rücken-Accessoires, Spitzhacken und Emotes.", search: "Nach Namen suchen…", all: "Alle", empty: "Keine Treffer." },
+  news: { title: "News", sub: "Die neuesten offiziellen Fortnite-News.", empty: "Gerade keine News." },
+  set2: { data: "Gespeicherte Daten", dataD: "Löscht Sprachwahl und Cookie-Entscheidung auf diesem Gerät.", reset: "Alles zurücksetzen", done: "Zurückgesetzt", soon: "Demnächst" },
   ck: { kind: "Was sendest du?", clip: "Clip", montage: "Montage", tiktok: "TikTok", other: "Sonstiges", detected: "Erkannt", preview: "Vorschau" },
   nf: { title: "Diese Seite gibt es nicht", home: "Zur Startseite" },
 };
