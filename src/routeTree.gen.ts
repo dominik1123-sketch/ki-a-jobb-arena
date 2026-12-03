@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdatvedelemRouteImport } from './routes/adatvedelem'
+import { Route as BeallitasokRouteImport } from './routes/beallitasok'
 import { Route as BoltRouteImport } from './routes/bolt'
 import { Route as FeltetelekRouteImport } from './routes/feltetelek'
 import { Route as KlipekRouteImport } from './routes/klipek'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdatvedelemRoute = AdatvedelemRouteImport.update({
   id: '/adatvedelem',
   path: '/adatvedelem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeallitasokRoute = BeallitasokRouteImport.update({
+  id: '/beallitasok',
+  path: '/beallitasok',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BoltRoute = BoltRouteImport.update({
@@ -62,6 +68,7 @@ const JatekosNameRoute = JatekosNameRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/adatvedelem': typeof AdatvedelemRoute
+  '/beallitasok': typeof BeallitasokRoute
   '/bolt': typeof BoltRoute
   '/feltetelek': typeof FeltetelekRoute
   '/klipek': typeof KlipekRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/adatvedelem': typeof AdatvedelemRoute
+  '/beallitasok': typeof BeallitasokRoute
   '/bolt': typeof BoltRoute
   '/feltetelek': typeof FeltetelekRoute
   '/klipek': typeof KlipekRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/adatvedelem': typeof AdatvedelemRoute
+  '/beallitasok': typeof BeallitasokRoute
   '/bolt': typeof BoltRoute
   '/feltetelek': typeof FeltetelekRoute
   '/klipek': typeof KlipekRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/adatvedelem'
+    | '/beallitasok'
     | '/bolt'
     | '/feltetelek'
     | '/klipek'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/adatvedelem'
+    | '/beallitasok'
     | '/bolt'
     | '/feltetelek'
     | '/klipek'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/adatvedelem'
+    | '/beallitasok'
     | '/bolt'
     | '/feltetelek'
     | '/klipek'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdatvedelemRoute: typeof AdatvedelemRoute
+  BeallitasokRoute: typeof BeallitasokRoute
   BoltRoute: typeof BoltRoute
   FeltetelekRoute: typeof FeltetelekRoute
   KlipekRoute: typeof KlipekRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/adatvedelem'
       fullPath: '/adatvedelem'
       preLoaderRoute: typeof AdatvedelemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beallitasok': {
+      id: '/beallitasok'
+      path: '/beallitasok'
+      fullPath: '/beallitasok'
+      preLoaderRoute: typeof BeallitasokRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bolt': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdatvedelemRoute: AdatvedelemRoute,
+  BeallitasokRoute: BeallitasokRoute,
   BoltRoute: BoltRoute,
   FeltetelekRoute: FeltetelekRoute,
   KlipekRoute: KlipekRoute,

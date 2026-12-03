@@ -48,16 +48,17 @@ export const submitClip = createServerFn({ method: "POST" })
       title: z.string().trim().min(2).max(100),
       videoUrl: z.string().trim().url().max(500).refine((u) => u.startsWith("https://")),
       note: z.string().trim().max(500).optional(),
+      kind: z.enum(["clip", "montage", "tiktok", "other"]),
     }).parse(d),
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("clip_submissions").insert({
-      epic_name: data.epicName, title: data.title, video_url: data.videoUrl, note: data.note || null,
+      epic_name: data.epicName, title: data.title, video_url: data.videoUrl, note: data.note || null, kind: data.kind,
     });
     if (error) { console.error(error); return { ok: false }; }
     return { ok: true };
   });
 
-export const getShop = createServerFn({ method: "GET" }).inputValidator((d) => langSchema.parse(d)).handler(async ({ data }) => fetchShop(data.lang));
-export const getMap = createServerFn({ method: "GET" }).inputValidator((d) => langSchema.parse(d)).handler(async ({ data }) => fetchMap(data.lang));
+export const getShop = createServerFn({ method: "GET" }).inputValidator((d) => langSchema.parse(d)).handler(async ({ data }) => fetchShop(data.lang === "hu" ? "en" : data.lang));
+export const getMap = createServerFn({ method: "GET" }).inputValidator((d) => langSchema.parse(d)).handler(async ({ data }) => fetchMap(data.lang === "hu" ? "en" : data.lang));

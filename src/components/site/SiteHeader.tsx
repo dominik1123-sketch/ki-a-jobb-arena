@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search, Trophy, ShoppingBag, Map, Film, Menu, X } from "lucide-react";
+import { Search, Trophy, ShoppingBag, Map, Film, Menu, X, Settings, User } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { LANGS, useI18n, type Lang } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
+import { useMyName } from "@/lib/my-name";
 
 export function Logo() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2">
-      <span className="grid size-9 place-items-center rounded-lg bg-gradient-primary font-display text-primary-foreground">K</span>
+      <img src="/favicon.svg" alt="" width={36} height={36} className="size-9 drop-shadow-[0_0_12px_var(--primary)]" />
       <span className="font-display text-lg tracking-wide">Ki a <span className="text-gradient">Jobb</span></span>
     </Link>
   );
@@ -40,7 +41,8 @@ export function PlayerSearch({ big = false }: { big?: boolean }) {
 }
 
 export function SiteHeader() {
-  const { t, lang, setLang } = useI18n();
+  const { t } = useI18n();
+  const [myName] = useMyName();
   const [open, setOpen] = useState(false);
   const links = [
     { to: "/ranglista" as const, label: t.nav.leaderboard, icon: Trophy },
@@ -60,14 +62,14 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="ml-auto hidden w-56 lg:block"><PlayerSearch /></div>
-        <select
-          aria-label={t.footer.lang}
-          value={lang}
-          onChange={(e) => setLang(e.target.value as Lang)}
-          className="ml-auto h-9 rounded-md border border-input bg-card px-2 text-sm lg:ml-0"
-        >
-          {LANGS.map((l) => <option key={l.code} value={l.code}>{l.code.toUpperCase()}</option>)}
-        </select>
+        {myName && (
+          <Link to="/jatekos/$name" params={{ name: myName }} className="ml-auto hidden items-center gap-2 rounded-lg bg-secondary px-3 py-2 text-sm sm:flex lg:ml-0">
+            <User className="size-4 text-primary" /><span className="max-w-28 truncate">{myName}</span>
+          </Link>
+        )}
+        <Link to="/beallitasok" aria-label={t.nav.settings} className={`${myName ? "" : "ml-auto lg:ml-0"} grid size-9 place-items-center rounded-lg bg-secondary hover:text-primary`}>
+          <Settings className="size-4" />
+        </Link>
         <button type="button" className="md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </button>

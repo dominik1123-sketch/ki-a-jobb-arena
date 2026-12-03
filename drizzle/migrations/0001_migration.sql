@@ -1,0 +1,1 @@
+ALTER TABLE public.clip_submissions ADD COLUMN kind text NOT NULL DEFAULT 'clip';

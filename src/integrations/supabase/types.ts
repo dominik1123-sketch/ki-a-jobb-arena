@@ -19,6 +19,7 @@ export type Database = {
           created_at: string
           epic_name: string
           id: string
+          kind: string
           note: string | null
           status: string
           title: string
@@ -29,6 +30,7 @@ export type Database = {
           created_at?: string
           epic_name: string
           id?: string
+          kind?: string
           note?: string | null
           status?: string
           title: string
@@ -38,6 +40,7 @@ export type Database = {
           created_at?: string
           epic_name?: string
           id?: string
+          kind?: string
           note?: string | null
           status?: string
           title?: string

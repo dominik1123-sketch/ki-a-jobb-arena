@@ -65,11 +65,30 @@ function Leaderboard() {
         ))}
       </div>
 
+      {rows.length > 0 && (
+        <div className="mt-8 grid items-end gap-4 sm:grid-cols-3">
+          {[1, 0, 2].map((idx) => {
+            const r = rows[idx];
+            if (!r) return <div key={idx} className="hidden sm:block" />;
+            const tall = idx === 0 ? "sm:pb-10 sm:pt-10" : "sm:pt-6";
+            return (
+              <Link key={r.epicName} to="/jatekos/$name" params={{ name: r.epicName }}
+                className={`${idx === 0 ? "order-first sm:order-none border-gold/60 shadow-glow" : "border-border"} group relative overflow-hidden rounded-3xl border bg-card/80 p-6 text-center transition hover:-translate-y-1 ${tall}`}>
+                <span className={`font-display text-5xl ${medal[idx]}`}>{idx === 0 ? <Crown className="mx-auto size-12" /> : idx + 1}</span>
+                <p className="mt-3 truncate font-display text-xl">{r.epicName}</p>
+                <p className="mt-1 font-display text-3xl text-primary">{r.stats ? fmt(r.stats[sort], sort === "kd" ? 2 : 0) : "–"}</p>
+                <p className="text-xs uppercase tracking-widest text-muted-foreground">{t.lb[sort]}</p>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+
       {rows.length === 0 ? (
         <p className="mt-12 text-center text-muted-foreground">{t.lb.empty}</p>
       ) : (
         <ol className="mt-6 space-y-3">
-          {rows.map((r, i) => (
+          {rows.map((r, i) => i < 3 ? null : (
             <li key={r.epicName}>
               <Link to="/jatekos/$name" params={{ name: r.epicName }} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-border bg-card/70 p-4 transition hover:border-primary/60 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
                 <span className={`grid size-10 place-items-center font-display text-xl ${medal[i] ?? "text-muted-foreground"}`}>
