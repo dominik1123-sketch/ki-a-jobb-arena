@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { fetchMap, fetchPlayerStats, fetchShop, type PlayerStats } from "./fortnite.server";
+import { fetchMap, fetchNewCosmetics, fetchNews, fetchPlayerStats, fetchShop, type PlayerStats } from "./fortnite.server";
 
 const langSchema = z.object({ lang: z.enum(["hu", "en", "de"]) });
 
@@ -62,3 +62,5 @@ export const submitClip = createServerFn({ method: "POST" })
 
 export const getShop = createServerFn({ method: "GET" }).inputValidator((d) => langSchema.parse(d)).handler(async ({ data }) => fetchShop(data.lang === "hu" ? "en" : data.lang));
 export const getMap = createServerFn({ method: "GET" }).inputValidator((d) => langSchema.parse(d)).handler(async ({ data }) => fetchMap(data.lang === "hu" ? "en" : data.lang));
+export const getCosmetics = createServerFn({ method: "GET" }).inputValidator((d) => langSchema.parse(d)).handler(async ({ data }) => fetchNewCosmetics(data.lang === "hu" ? "en" : data.lang));
+export const getNews = createServerFn({ method: "GET" }).inputValidator((d) => langSchema.parse(d)).handler(async ({ data }) => fetchNews(data.lang === "hu" ? "en" : data.lang));

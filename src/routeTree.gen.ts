@@ -14,7 +14,9 @@ import { Route as AdatvedelemRouteImport } from './routes/adatvedelem'
 import { Route as BeallitasokRouteImport } from './routes/beallitasok'
 import { Route as BoltRouteImport } from './routes/bolt'
 import { Route as FeltetelekRouteImport } from './routes/feltetelek'
+import { Route as HirekRouteImport } from './routes/hirek'
 import { Route as KlipekRouteImport } from './routes/klipek'
+import { Route as KozmetikumokRouteImport } from './routes/kozmetikumok'
 import { Route as RanglistaRouteImport } from './routes/ranglista'
 import { Route as TerkepRouteImport } from './routes/terkep'
 import { Route as JatekosNameRouteImport } from './routes/jatekos.$name'
@@ -44,9 +46,19 @@ const FeltetelekRoute = FeltetelekRouteImport.update({
   path: '/feltetelek',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HirekRoute = HirekRouteImport.update({
+  id: '/hirek',
+  path: '/hirek',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KlipekRoute = KlipekRouteImport.update({
   id: '/klipek',
   path: '/klipek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KozmetikumokRoute = KozmetikumokRouteImport.update({
+  id: '/kozmetikumok',
+  path: '/kozmetikumok',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RanglistaRoute = RanglistaRouteImport.update({
@@ -71,7 +83,9 @@ export interface FileRoutesByFullPath {
   '/beallitasok': typeof BeallitasokRoute
   '/bolt': typeof BoltRoute
   '/feltetelek': typeof FeltetelekRoute
+  '/hirek': typeof HirekRoute
   '/klipek': typeof KlipekRoute
+  '/kozmetikumok': typeof KozmetikumokRoute
   '/ranglista': typeof RanglistaRoute
   '/terkep': typeof TerkepRoute
   '/jatekos/$name': typeof JatekosNameRoute
@@ -82,7 +96,9 @@ export interface FileRoutesByTo {
   '/beallitasok': typeof BeallitasokRoute
   '/bolt': typeof BoltRoute
   '/feltetelek': typeof FeltetelekRoute
+  '/hirek': typeof HirekRoute
   '/klipek': typeof KlipekRoute
+  '/kozmetikumok': typeof KozmetikumokRoute
   '/ranglista': typeof RanglistaRoute
   '/terkep': typeof TerkepRoute
   '/jatekos/$name': typeof JatekosNameRoute
@@ -94,7 +110,9 @@ export interface FileRoutesById {
   '/beallitasok': typeof BeallitasokRoute
   '/bolt': typeof BoltRoute
   '/feltetelek': typeof FeltetelekRoute
+  '/hirek': typeof HirekRoute
   '/klipek': typeof KlipekRoute
+  '/kozmetikumok': typeof KozmetikumokRoute
   '/ranglista': typeof RanglistaRoute
   '/terkep': typeof TerkepRoute
   '/jatekos/$name': typeof JatekosNameRoute
@@ -107,7 +125,9 @@ export interface FileRouteTypes {
     | '/beallitasok'
     | '/bolt'
     | '/feltetelek'
+    | '/hirek'
     | '/klipek'
+    | '/kozmetikumok'
     | '/ranglista'
     | '/terkep'
     | '/jatekos/$name'
@@ -118,7 +138,9 @@ export interface FileRouteTypes {
     | '/beallitasok'
     | '/bolt'
     | '/feltetelek'
+    | '/hirek'
     | '/klipek'
+    | '/kozmetikumok'
     | '/ranglista'
     | '/terkep'
     | '/jatekos/$name'
@@ -129,7 +151,9 @@ export interface FileRouteTypes {
     | '/beallitasok'
     | '/bolt'
     | '/feltetelek'
+    | '/hirek'
     | '/klipek'
+    | '/kozmetikumok'
     | '/ranglista'
     | '/terkep'
     | '/jatekos/$name'
@@ -141,7 +165,9 @@ export interface RootRouteChildren {
   BeallitasokRoute: typeof BeallitasokRoute
   BoltRoute: typeof BoltRoute
   FeltetelekRoute: typeof FeltetelekRoute
+  HirekRoute: typeof HirekRoute
   KlipekRoute: typeof KlipekRoute
+  KozmetikumokRoute: typeof KozmetikumokRoute
   RanglistaRoute: typeof RanglistaRoute
   TerkepRoute: typeof TerkepRoute
   JatekosNameRoute: typeof JatekosNameRoute
@@ -184,11 +210,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeltetelekRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hirek': {
+      id: '/hirek'
+      path: '/hirek'
+      fullPath: '/hirek'
+      preLoaderRoute: typeof HirekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/klipek': {
       id: '/klipek'
       path: '/klipek'
       fullPath: '/klipek'
       preLoaderRoute: typeof KlipekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kozmetikumok': {
+      id: '/kozmetikumok'
+      path: '/kozmetikumok'
+      fullPath: '/kozmetikumok'
+      preLoaderRoute: typeof KozmetikumokRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ranglista': {
@@ -221,7 +261,9 @@ const rootRouteChildren: RootRouteChildren = {
   BeallitasokRoute: BeallitasokRoute,
   BoltRoute: BoltRoute,
   FeltetelekRoute: FeltetelekRoute,
+  HirekRoute: HirekRoute,
   KlipekRoute: KlipekRoute,
+  KozmetikumokRoute: KozmetikumokRoute,
   RanglistaRoute: RanglistaRoute,
   TerkepRoute: TerkepRoute,
   JatekosNameRoute: JatekosNameRoute,

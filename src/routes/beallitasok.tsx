@@ -1,12 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { Check, Globe, User, Cookie, LogIn } from "lucide-react";
-import { toast } from "sonner";
+import { Check, Globe, Cookie, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { CookieSettingsLink } from "@/components/site/SiteFooter";
 import { LANGS, useI18n } from "@/lib/i18n";
-import { useMyName } from "@/lib/my-name";
 import { pageHead } from "@/lib/head";
 
 const FLAGS: Record<string, string> = { hu: "🇭🇺", en: "🇬🇧", de: "🇩🇪" };
@@ -30,9 +26,6 @@ function Card({ icon: Icon, title, desc, children }: { icon: typeof Globe; title
 
 function SettingsPage() {
   const { t, lang, setLang } = useI18n();
-  const [myName, saveName] = useMyName();
-  const [draft, setDraft] = useState("");
-  useEffect(() => setDraft(myName), [myName]);
   return (
     <div className="mx-auto max-w-3xl space-y-5 px-4 py-12">
       <div>
@@ -53,13 +46,6 @@ function SettingsPage() {
             );
           })}
         </div>
-      </Card>
-      <Card icon={User} title={t.set.me} desc={t.set.meD}>
-        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); saveName(draft.trim()); toast.success(t.set.saved); }}>
-          <Input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t.lb.name} aria-label={t.set.me} maxLength={32} />
-          <Button type="submit">{t.set.save}</Button>
-          {myName && <Button type="button" variant="secondary" onClick={() => { saveName(""); setDraft(""); }}>{t.set.clear}</Button>}
-        </form>
       </Card>
       <Card icon={LogIn} title={t.set.epic} desc={t.set.epicD}>
         <Button disabled variant="secondary">Epic Games</Button>

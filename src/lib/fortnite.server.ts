@@ -110,3 +110,26 @@ export async function fetchMap(lang: string): Promise<MapData | null> {
     return null;
   }
 }
+
+export type Cosmetic = { id: string; name: string; type: string; typeLabel: string; rarity: string; image: string };
+export async function fetchNewCosmetics(lang: string): Promise<Cosmetic[]> {
+  try {
+    const r = await fetch(`https://fortnite-api.com/v2/cosmetics/new?language=${lang}`);
+    if (!r.ok) return [];
+    const j = (await r.json()) as { data?: { items?: { br?: Array<Record<string, any>> } } };
+    return (j.data?.items?.br ?? []).slice(0, 200).map((c) => ({
+      id: String(c["id"]), name: String(c["name"] ?? ""), type: String(c["type"]?.value ?? ""), typeLabel: String(c["type"]?.displayValue ?? ""),
+      rarity: String(c["rarity"]?.value ?? "common"), image: String(c["images"]?.icon ?? c["images"]?.smallIcon ?? ""),
+    })).filter((c) => c.image);
+  } catch { return []; }
+}
+
+export type NewsItem = { id: string; title: string; body: string; image: string };
+export async function fetchNews(lang: string): Promise<NewsItem[]> {
+  try {
+    const r = await fetch(`https://fortnite-api.com/v2/news/br?language=${lang}`);
+    if (!r.ok) return [];
+    const j = (await r.json()) as { data?: { motds?: Array<Record<string, any>> } };
+    return (j.data?.motds ?? []).map((m) => ({ id: String(m["id"]), title: String(m["title"] ?? ""), body: String(m["body"] ?? ""), image: String(m["image"] ?? "") }));
+  } catch { return []; }
+}
